@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Crochet Handmade</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Playfair Display', serif;
+background:#f3e8dd;
+color:#4b2e2e;
+}
+
+nav{
+background:#6f4e37;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+}
+
+.logo{
+font-family:'Pacifico', cursive;
+font-size:24px;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:20px;
+}
+
+nav ul li{
+cursor:pointer;
+}
+
+.cart{
+background:white;
+color:#6f4e37;
+padding:5px 15px;
+border-radius:20px;
+}
+
+header{
+text-align:center;
+padding:40px;
+}
+
+h1{
+font-family:'Pacifico', cursive;
+font-size:45px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+overflow:hidden;
+text-align:center;
+padding-bottom:15px;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+button{
+background:#6f4e37;
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:20px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#4b2e2e;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:400px;
+margin:60px auto;
+padding:20px;
+border-radius:15px;
+}
+
+input, textarea{
+width:100%;
+padding:8px;
+margin:8px 0;
+}
+
+footer{
+background:#6f4e37;
+color:white;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Crochet Handmade 🤎</div>
+<ul>
+<li onclick="scrollToSection('home')">Home</li>
+<li onclick="scrollToSection('about')">About</li>
+<li onclick="scrollToSection('contact')">Contact</li>
+</ul>
+<div class="cart">Cart: <span id="cartCount">0</span></div>
+</nav>
+
+<header id="home">
+<h1>Premium Crochet Collection 🧶</h1>
+<p>Handmade with Love</p>
+</header>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601379327928-bedfaf9da2d9">
+<h3>Cherry Keychain</h3>
+<button onclick="addToCart('Cherry Keychain')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1590080875515-8f3a8dc5735e">
+<h3>Sunflower Keychain</h3>
+<button onclick="addToCart('Sunflower Keychain')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8">
+<h3>Lavender Keychain</h3>
+<button onclick="addToCart('Lavender Keychain')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581338834647-b0fb40704e21">
+<h3>Muffler</h3>
+<button onclick="addToCart('Muffler')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+<h3>Gloves</h3>
+<button onclick="addToCart('Gloves')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5">
+<h3>Topi</h3>
+<button onclick="addToCart('Topi')">Add to Cart</button>
+</div>
+
+</section>
+
+<div style="text-align:center;">
+<button onclick="openForm()">Checkout</button>
+</div>
+
+<!-- ORDER FORM -->
+<div id="orderForm" class="modal">
+<div class="modal-content">
+<h3>Order Details</h3>
+<form onsubmit="submitOrder(event)">
+<input type="text" id="customerName" placeholder="Full Name" required>
+<input type="tel" id="customerPhone" placeholder="Phone Number" required>
+<textarea id="customerAddress" placeholder="Full Address" required></textarea>
+<button type="submit">Submit Order</button>
+</form>
+</div>
+</div>
+
+<section id="about">
+<h2>About Us 🤎</h2>
+<p>We create handmade crochet products with premium quality yarn and love.</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us 📞</h2>
+<p>Phone: 6005099710</p>
+<p>Email: quratyaseen95@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 Crochet Handmade | All Rights Reserved</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(product){
+cart.push(product);
+document.getElementById("cartCount").innerText = cart.length;
+alert(product + " added to cart 🤎");
+}
+
+function openForm(){
+if(cart.length === 0){
+alert("Cart is empty!");
+return;
+}
+document.getElementById("orderForm").style.display="block";
+}
+
+function submitOrder(event){
+event.preventDefault();
+
+let name = document.getElementById("customerName").value;
+let phone = document.getElementById("customerPhone").value;
+let address = document.getElementById("customerAddress").value;
+
+let message = "New Order:%0A";
+message += "Name: " + name + "%0A";
+message += "Phone: " + phone + "%0A";
+message += "Address: " + address + "%0A";
+message += "Products: " + cart.join(", ");
+
+let url = "https://wa.me/916005099710?text=" + message;
+window.open(url, "_blank");
+
+cart = [];
+document.getElementById("cartCount").innerText = 0;
+document.getElementById("orderForm").style.display="none";
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+  </html>
